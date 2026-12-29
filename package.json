@@ -1,0 +1,32 @@
+{
+  "name": "charlize",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A self-hosted home page for your household, with an assistant that can use every widget on it.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "exports": {
+    ".": "./src/plugin.ts"
+  },
+  "scripts": {
+    "start": "node src/main.ts",
+    "dev": "node --watch src/main.ts",
+    "demo": "node src/main.ts --demo",
+    "new-plugin": "node scripts/new-plugin.ts",
+    "test": "node --test 'test/*.test.ts' 'plugins/*/*.test.ts'",
+    "typecheck": "tsc",
+    "site": "node site/build.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "grammy": "^1.48.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^7.1.2"
+  }
+}

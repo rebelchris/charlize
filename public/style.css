@@ -1,0 +1,107 @@
+/* Enamel house signs: white plates with an inked rim, screwed to a coloured wall. */
+@font-face { font-family: "Familjen Grotesk"; src: url("familjen-grotesk-latin-wght-normal.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+:root { --wall: #1238a8; --plate: #fff; --ink: #0c1c4a; --soft: #56618a; --line: #dde2f0; --fill: #1238a8; --on-fill: #fff; --due: #ffc928; --on-wall: #fff; color-scheme: light; }
+[data-colour=bottle] { --wall: #0f4f3a; --ink: #0b2a20; --soft: #4d665c; --line: #dbe6e1; --fill: #0f4f3a; }
+[data-colour=oxblood] { --wall: #7c1f26; --ink: #38090e; --soft: #7a5559; --line: #eddfe0; --fill: #7c1f26; }
+[data-colour=soot] { --wall: #24262b; --ink: #17181b; --soft: #5d6068; --line: #e1e2e6; --fill: #24262b; }
+[data-theme=dark] { --wall: #081a52; --plate: #0d2470; --ink: #eef2ff; --soft: #aebce8; --line: #28408f; --fill: #eef2ff; --on-fill: #0d2470; color-scheme: dark; }
+[data-theme=dark][data-colour=bottle] { --wall: #06271c; --plate: #0a3527; --ink: #ecf7f2; --soft: #a3c4b7; --line: #1f5341; --on-fill: #0a3527; }
+[data-theme=dark][data-colour=oxblood] { --wall: #35090d; --plate: #4a1016; --ink: #fdf0f0; --soft: #dcb0b3; --line: #6d2a31; --on-fill: #4a1016; }
+[data-theme=dark][data-colour=soot] { --wall: #111214; --plate: #1d1f23; --ink: #f1f2f4; --soft: #abafb8; --line: #363940; --on-fill: #1d1f23; }
+@media (prefers-color-scheme: dark) {
+  [data-theme=auto] { --wall: #081a52; --plate: #0d2470; --ink: #eef2ff; --soft: #aebce8; --line: #28408f; --fill: #eef2ff; --on-fill: #0d2470; color-scheme: dark; }
+  [data-theme=auto][data-colour=bottle] { --wall: #06271c; --plate: #0a3527; --ink: #ecf7f2; --soft: #a3c4b7; --line: #1f5341; --on-fill: #0a3527; }
+  [data-theme=auto][data-colour=oxblood] { --wall: #35090d; --plate: #4a1016; --ink: #fdf0f0; --soft: #dcb0b3; --line: #6d2a31; --on-fill: #4a1016; }
+  [data-theme=auto][data-colour=soot] { --wall: #111214; --plate: #1d1f23; --ink: #f1f2f4; --soft: #abafb8; --line: #363940; --on-fill: #1d1f23; }
+}
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--wall); color: var(--ink); font: 17px/1.45 "Familjen Grotesk", ui-sans-serif, system-ui, sans-serif; overflow-wrap: anywhere; -webkit-text-size-adjust: 100%; }
+nav, main { max-width: 1180px; margin-inline: auto; padding-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right)); }
+nav { display: flex; align-items: center; gap: 4px; padding-top: max(14px, env(safe-area-inset-top)); color: var(--on-wall); }
+nav a { padding: 10px 12px; border-radius: 6px; color: inherit; text-decoration: none; }
+nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+nav .mark { margin-right: auto; padding-left: 0; font-size: 20px; font-weight: 700; }
+main { padding-block: 20px 64px; }
+h1 { margin: 0 0 20px; color: var(--on-wall); font-size: clamp(34px, 6vw, 52px); font-weight: 600; line-height: 1.05; letter-spacing: -.02em; }
+h2 { margin: 0; font-size: 21px; font-weight: 700; line-height: 1.2; }
+h2 a { color: inherit; text-decoration: none; }
+h2 a:hover { text-decoration: underline; }
+h3 { margin: 8px 0 0; font-size: 17px; font-weight: 700; }
+p { margin: 0; }
+a { color: inherit; text-underline-offset: 3px; }
+small { display: block; color: var(--soft); font-size: 15px; }
+code { font-size: .92em; }
+
+.wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 16px; }
+.plate { display: flex; flex-direction: column; gap: 12px; padding: 24px; border-radius: 14px; background: var(--plate); box-shadow: inset 0 0 0 6px var(--plate), inset 0 0 0 8px var(--ink); }
+.wide { grid-column: 1 / -1; }
+.page { max-width: 760px; gap: 28px; }
+.page section { display: grid; gap: 12px; padding-top: 24px; border-top: 2px solid var(--line); }
+
+.list { list-style: none; margin: 0; padding: 0; }
+.list > li { padding: 9px 0; }
+.list > li + li { border-top: 1px solid var(--line); }
+.list + .list { margin-top: -20px; border-top: 1px solid var(--line); }
+.row { display: flex; align-items: center; gap: 12px; }
+.what { flex: 1; }
+.what > a, .what > span { font-weight: 500; }
+.done .what { color: var(--soft); text-decoration: line-through; }
+.due small { width: fit-content; padding: 0 6px; margin-top: 2px; border-radius: 4px; background: var(--due); color: #1d1600; }
+.due small:has(.pulse) { background: none; padding: 0; }
+time, .row > span { font-variant-numeric: tabular-nums; }
+.empty { color: var(--soft); }
+.figure { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.figure b { font-size: 60px; font-weight: 600; line-height: .95; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.buttons { display: flex; gap: 8px; }
+
+form { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; border-radius: 8px; }
+button { min-height: 44px; padding: 8px 16px; border: 2px solid var(--fill); background: var(--fill); color: var(--on-fill); font-weight: 600; cursor: pointer; }
+button.quiet { padding-inline: 12px; border-color: var(--line); background: none; color: var(--ink); font-weight: 500; }
+button.quiet:hover:enabled { border-color: var(--ink); }
+button:disabled { opacity: .45; cursor: default; }
+.tick { position: relative; display: block; flex: none; width: 28px; min-height: 28px; padding: 0; border: 2px solid var(--ink); border-radius: 50%; background: none; }
+.tick::before { content: ""; position: absolute; inset: -10px; }
+.tick:hover, .tick[aria-pressed=true] { background: var(--ink); }
+.tick[aria-pressed=true]::after { content: ""; position: absolute; left: 8px; top: 3px; width: 6px; height: 12px; border: solid var(--plate); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+.fields { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
+.plate > .fields { margin-top: auto; }
+.page > .fields, .settings .fields { margin-top: 0; }
+.settings .field { flex-basis: 100%; }
+@media (max-width: 600px) { .settings .row { flex-wrap: wrap; } .settings .what { flex-basis: 100%; } }
+.field { flex: 1 1 130px; display: grid; gap: 4px; }
+.field:has(textarea) { flex-basis: 100%; }
+.field span { font-weight: 500; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+input, select, textarea { width: 100%; min-height: 44px; padding: 8px 12px; border: 2px solid var(--line); background: var(--plate); }
+input::placeholder, textarea::placeholder { color: var(--soft); opacity: 1; }
+textarea { resize: vertical; }
+:is(a, button, input, select, textarea, summary):focus-visible { outline: 3px solid var(--due); outline-offset: 2px; }
+summary { cursor: pointer; color: var(--soft); }
+details[open] summary { margin-bottom: 12px; }
+details > * + * { margin-top: 12px; }
+
+.setup fieldset { display: grid; gap: 14px; margin: 0; padding: 0; border: 0; }
+legend { padding: 0 0 12px; font-size: 21px; font-weight: 700; }
+.pick label { display: flex; gap: 14px; cursor: pointer; }
+.pick input { flex: none; width: 24px; min-height: 24px; margin: 0; accent-color: var(--fill); }
+
+.bars { margin: 0; }
+.bars div { display: flex; align-items: end; gap: 4px; height: 72px; }
+.bars i { flex: 1; border-radius: 3px 3px 0 0; background: var(--ink); }
+.bars figcaption { display: flex; justify-content: space-between; margin-top: 6px; color: var(--soft); font-size: 15px; }
+.pulse { display: flex; gap: 3px; margin-top: 6px; }
+.pulse i { flex: 0 1 6px; height: 16px; border-radius: 2px; background: var(--ink); opacity: .35; }
+.pulse .down { background: var(--due); opacity: 1; }
+.days { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.days li { display: grid; grid-template-columns: 2.9em 4.1em 1.9em 1fr 1.9em; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; }
+.days .rain { color: var(--soft); font-size: 15px; }
+.days i { position: relative; height: 8px; border-radius: 4px; background: var(--line); }
+.days b { position: absolute; inset-block: 0; border-radius: 4px; background: var(--ink); }
+
+.chat { max-width: 760px; min-height: 60vh; }
+.chat ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.chat li { max-width: 85%; padding: 10px 14px; border-radius: 12px; background: var(--line); white-space: pre-wrap; }
+.chat .you { align-self: end; background: var(--fill); color: var(--on-fill); }
+#toast { position: fixed; left: 50%; bottom: max(20px, env(safe-area-inset-bottom)); translate: -50% 0; max-width: calc(100vw - 32px); padding: 12px 18px; border-radius: 8px; background: var(--due); color: #1d1600; font-weight: 500; visibility: hidden; }
+#toast.on { visibility: visible; }
